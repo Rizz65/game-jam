@@ -1,61 +1,95 @@
 [gd_scene format=3 uid="uid://c7cgccsv1j031"]
 
 [ext_resource type="Script" uid="uid://cn06y2e0ji07d" path="res://script/character_body_2d.gd" id="1_k8rrn"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_d7vt2"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_k8rrn"]
-atlas = ExtResource("2_d7vt2")
-region = Rect2(32, 32, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_d7vt2"]
-atlas = ExtResource("2_d7vt2")
-region = Rect2(32, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6k5wm"]
-atlas = ExtResource("2_d7vt2")
-region = Rect2(64, 64, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7v2w7"]
-atlas = ExtResource("2_d7vt2")
-region = Rect2(64, 32, 32, 32)
+[ext_resource type="Texture2D" uid="uid://byirfl8hwwkyj" path="res://Assets/Player/player.png" id="2_6k5wm"]
+[ext_resource type="Texture2D" uid="uid://7mk4a7lfl0yh" path="res://Assets/Player/charge1.png" id="2_adcn7"]
+[ext_resource type="Texture2D" uid="uid://mai7fy8giwtr" path="res://Assets/Player/charge2.png" id="3_t17xi"]
+[ext_resource type="Texture2D" uid="uid://08f828j1jwe8" path="res://Assets/Player/player1.png" id="4_6k5wm"]
+[ext_resource type="Texture2D" uid="uid://bfqhj0d0oy4dy" path="res://Assets/Player/charge.png" id="4_beyxi"]
+[ext_resource type="Texture2D" uid="uid://dcp7jr87o5y2p" path="res://Assets/Player/fall.png" id="4_mbevu"]
+[ext_resource type="Texture2D" uid="uid://dswe16pv01myg" path="res://Assets/Player/jump.png" id="5_p3t0x"]
+[ext_resource type="Texture2D" uid="uid://b6y70tgmlpao6" path="res://Assets/Player/walk.png" id="6_mbevu"]
+[ext_resource type="Texture2D" uid="uid://btulxvq2hggt0" path="res://Assets/Player/release.png" id="9_t17xi"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_txmk2"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_k8rrn")
+"texture": ExtResource("2_adcn7")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_d7vt2")
+"texture": ExtResource("3_t17xi")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6k5wm")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7v2w7")
+"texture": ExtResource("4_beyxi")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"charge",
 "speed": 5.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_mbevu")
+}],
 "loop": 1,
-"name": &"new_animation",
+"name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("2_6k5wm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6k5wm")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_p3t0x")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_t17xi")
+}],
+"loop": 0,
+"name": &"release",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_mbevu")
+}],
+"loop": 1,
+"name": &"walk",
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xepy2"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7v2w7"]
+size = Vector2(6, 3.5)
 
-[node name="Character" type="CharacterBody2D" unique_id=538473223]
+[node name="Player" type="CharacterBody2D" unique_id=538473223]
 script = ExtResource("1_k8rrn")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1755685258]
-position = Vector2(-2.3841858e-07, 0)
-scale = Vector2(1.0595703, 1.1055009)
 sprite_frames = SubResource("SpriteFrames_txmk2")
 animation = &"charge"
-frame = 3
-frame_progress = 0.22253555
+autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=573412205]
-shape = SubResource("CapsuleShape2D_xepy2")
+position = Vector2(0, 0.25)
+shape = SubResource("RectangleShape2D_7v2w7")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=911941113]
+position = Vector2(-2.842171e-14, 0)
+scale = Vector2(1.0595703, 1.1055009)
+zoom = Vector2(3, 3)
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 10.0
