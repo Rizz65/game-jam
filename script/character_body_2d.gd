@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+@onready var animplayer: AnimationPlayer = $AnimationPlayer
 
 const SPEED = 50
 const airspeed = 300
@@ -26,8 +27,9 @@ func _physics_process(delta):
 		velocity.x = 0
 		jump_charge += 0.25
 		anim.play("charge")
+		animplayer.play("charge")
 	if Input.is_action_just_released("jump") and is_on_floor():
-		
+		animplayer.play("slackoff")
 		velocity.y = jump_velocity * jump_charge 
 		print(jump_charge)
 		jump_charge = 0

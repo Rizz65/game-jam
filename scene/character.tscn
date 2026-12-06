@@ -72,7 +72,49 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7v2w7"]
-size = Vector2(6, 3.5)
+size = Vector2(6, 3)
+
+[sub_resource type="Animation" id="Animation_t17xi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_beyxi"]
+resource_name = "charge"
+length = 2.9333334
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33333337, 0.7, 1.0333333, 1.3666667, 1.6333333, 1.9, 2.8000007),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-1.94, 0), Vector2(0.7, 0), Vector2(0, 0), Vector2(0, 0), Vector2(-1.94, 0), Vector2(0.7, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_x6pvx"]
+resource_name = "slackoff"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x6pvx"]
+_data = {
+&"RESET": SubResource("Animation_t17xi"),
+&"charge": SubResource("Animation_beyxi"),
+&"slackoff": SubResource("Animation_x6pvx")
+}
 
 [node name="Player" type="CharacterBody2D" unique_id=538473223]
 script = ExtResource("1_k8rrn")
@@ -83,7 +125,7 @@ animation = &"charge"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=573412205]
-position = Vector2(0, 0.25)
+position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_7v2w7")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=911941113]
@@ -93,3 +135,7 @@ zoom = Vector2(3, 3)
 process_callback = 0
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=642382496]
+root_node = NodePath("../AnimatedSprite2D")
+libraries/ = SubResource("AnimationLibrary_x6pvx")
