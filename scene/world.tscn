@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bxogxtvab7jlq"]
+
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_txmk2"]
+[ext_resource type="PackedScene" uid="uid://c7cgccsv1j031" path="res://scene/character.tscn" id="2_w4qq1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xepy2"]
+size = Vector2(127.69692, 135.4419)
+
+[node name="world" type="Node2D" unique_id=864177295]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=2027442819]
+position = Vector2(591, 603)
+scale = Vector2(9.8984375, 0.671875)
+
+[node name="Icon" type="Sprite2D" parent="StaticBody2D" unique_id=1980934556]
+scale = Vector2(1, 1.0000001)
+texture = ExtResource("1_txmk2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=637780385]
+position = Vector2(0.20205307, 12.651123)
+scale = Vector2(1, 1.0000001)
+shape = SubResource("RectangleShape2D_xepy2")
+
+[node name="Character" parent="." unique_id=538473223 instance=ExtResource("2_w4qq1")]
+position = Vector2(438, 302)
+
+[node name="Camera2D" type="Camera2D" parent="Character" unique_id=1379627699]
+position = Vector2(-2, -73)
+zoom = Vector2(0.66, 0.66)
+position_smoothing_enabled = true
