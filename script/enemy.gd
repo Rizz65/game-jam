@@ -46,7 +46,10 @@ func _physics_process(delta):
 				animplayer.stop()
 				animplayer.play("hit")
 				if health <= 0:
-					player.velocity.y = -450
+					#give the player extra momentm after killed
+					player.velocity.y = -500
+					player.velocity.x = Input.get_axis("left","right") *200
+					
 					player_is_attached = false
 					await anim.animation_finished
 					queue_free()
