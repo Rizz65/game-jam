@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @export var health:int
 @export var attack_cycle_duration:float=2
+@export var attack_damage:float = 0.5
 
 var player
 var player_is_attached:bool = false
@@ -31,8 +32,9 @@ func _physics_process(delta):
 			player.velocity = Vector2(0,0)
 			player.global_position = global_position
 			
+			#damage player when is attacking is true
 			if is_attacking == true:
-				player.take_damage(0.5)
+				player.take_damage(attack_damage)
 			
 			
 			#take damage when hitting space and attached with player
@@ -44,6 +46,7 @@ func _physics_process(delta):
 				animplayer.stop()
 				animplayer.play("hit")
 				if health <= 0:
+					player.velocity.y = -450
 					player_is_attached = false
 					await anim.animation_finished
 					queue_free()
