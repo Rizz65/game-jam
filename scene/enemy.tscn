@@ -2,11 +2,20 @@
 
 [ext_resource type="Script" uid="uid://br0uddux54k0k" path="res://script/enemy.gd" id="1_f87vc"]
 [ext_resource type="Texture2D" uid="uid://bii0l3u1sx5n4" path="res://Assets/Enemy/orb1.png" id="2_8u16h"]
+[ext_resource type="Texture2D" uid="uid://dcp7jr87o5y2p" path="res://Assets/Player/fall.png" id="2_yvcfn"]
 [ext_resource type="Texture2D" uid="uid://bg3qlmmqh8d13" path="res://Assets/Enemy/orb.png" id="3_b7koy"]
 [ext_resource type="Texture2D" uid="uid://ecc0wwniq63n" path="res://Assets/Enemy/flash.png" id="4_b7koy"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xepy2"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_yvcfn")
+}],
+"loop": 1,
+"name": &"attack",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_8u16h")
@@ -120,12 +129,11 @@ _data = {
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_f87vc")
+attack_cycle_duration = 3.17
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1267439780]
 sprite_frames = SubResource("SpriteFrames_xepy2")
 animation = &"hit"
-frame = 1
-frame_progress = 1.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1481524456]
 show_behind_parent = true
@@ -145,4 +153,7 @@ shape = SubResource("RectangleShape2D_qc24j")
 libraries/ = SubResource("AnimationLibrary_yvcfn")
 autoplay = &"IDLE"
 
+[node name="attack Timer" type="Timer" parent="." unique_id=609969398]
+
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="attack Timer" to="." method="_on_attack_timer_timeout"]

@@ -118,6 +118,7 @@ _data = {
 
 [node name="Player" type="CharacterBody2D" unique_id=538473223]
 script = ExtResource("1_k8rrn")
+charge_speed = 0.135
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1755685258]
 sprite_frames = SubResource("SpriteFrames_txmk2")

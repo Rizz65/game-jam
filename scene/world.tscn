@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://bxogxtvab7jlq"]
 
+[ext_resource type="Script" uid="uid://cxoc4dygaudsy" path="res://script/world.gd" id="1_m5mgf"]
 [ext_resource type="PackedScene" uid="uid://c7cgccsv1j031" path="res://scene/character.tscn" id="2_w4qq1"]
 [ext_resource type="PackedScene" uid="uid://beos3sd3pscax" path="res://scene/tiles.tscn" id="3_m5mgf"]
 [ext_resource type="PackedScene" uid="uid://ddswdkp47pcs2" path="res://scene/enemy.tscn" id="3_w4qq1"]
@@ -12,6 +13,7 @@ colors = PackedColorArray(0.4304421, 0.7230023, 0.8894975, 1)
 gradient = SubResource("Gradient_w4qq1")
 
 [node name="world" type="Node2D" unique_id=864177295]
+script = ExtResource("1_m5mgf")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=247816421]
 position = Vector2(-7.000244, 347)
@@ -20,7 +22,7 @@ texture = SubResource("GradientTexture1D_1hmd2")
 
 [node name="Character" parent="." unique_id=538473223 instance=ExtResource("2_w4qq1")]
 z_index = 1
-position = Vector2(-364, 377)
+position = Vector2(-145, 505)
 
 [node name="enemy" parent="." unique_id=386981950 instance=ExtResource("3_w4qq1")]
 position = Vector2(-29, 400)
