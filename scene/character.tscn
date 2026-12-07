@@ -134,7 +134,6 @@ scale = Vector2(1.0595703, 1.1055009)
 zoom = Vector2(3, 3)
 process_callback = 0
 position_smoothing_enabled = true
-position_smoothing_speed = 10.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=642382496]
 root_node = NodePath("../AnimatedSprite2D")

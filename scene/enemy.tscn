@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://ddswdkp47pcs2"]
 
 [ext_resource type="Script" uid="uid://br0uddux54k0k" path="res://script/enemy.gd" id="1_f87vc"]
-[ext_resource type="Texture2D" uid="uid://btulxvq2hggt0" path="res://Assets/Player/release.png" id="2_8u16h"]
-[ext_resource type="Texture2D" uid="uid://7mk4a7lfl0yh" path="res://Assets/Player/charge1.png" id="3_b7koy"]
+[ext_resource type="Texture2D" uid="uid://bii0l3u1sx5n4" path="res://Assets/Enemy/orb1.png" id="2_8u16h"]
+[ext_resource type="Texture2D" uid="uid://bg3qlmmqh8d13" path="res://Assets/Enemy/orb.png" id="3_b7koy"]
+[ext_resource type="Texture2D" uid="uid://ecc0wwniq63n" path="res://Assets/Enemy/flash.png" id="4_b7koy"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xepy2"]
 animations = [{
@@ -12,42 +13,136 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("3_b7koy")
-}, {
-"duration": 1.0,
-"texture": ExtResource("2_8u16h")
 }],
 "loop": 0,
 "name": &"hit",
-"speed": 10.0
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xepy2"]
-size = Vector2(81, 78)
+size = Vector2(12, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qc24j"]
-size = Vector2(121, 95)
+size = Vector2(12, 12)
+
+[sub_resource type="Animation" id="Animation_8u16h"]
+resource_name = "IDLE"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.0333333, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.015, 1.08), Vector2(1.02, 1.105)]
+}
+
+[sub_resource type="Animation" id="Animation_b7koy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.3450807, 0.3450807)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_yvcfn"]
+resource_name = "hit"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333333, 0.36666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(2.76, 2.76)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.23333333, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yvcfn"]
+_data = {
+&"IDLE": SubResource("Animation_8u16h"),
+&"RESET": SubResource("Animation_b7koy"),
+&"hit": SubResource("Animation_yvcfn")
+}
 
 [node name="enemy" type="CharacterBody2D" unique_id=386981950]
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_f87vc")
-health = 3
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1267439780]
-position = Vector2(1.3125092, 1.0624981)
-scale = Vector2(6.1249976, 5.0583334)
 sprite_frames = SubResource("SpriteFrames_xepy2")
 animation = &"hit"
+frame = 1
+frame_progress = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1481524456]
+show_behind_parent = true
+scale = Vector2(0.3450807, 0.3450807)
+texture = ExtResource("4_b7koy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=939409812]
-position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_xepy2")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1594698091]
 collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=928646523]
-position = Vector2(-0.5, -6.5)
 shape = SubResource("RectangleShape2D_qc24j")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1401844196]
+libraries/ = SubResource("AnimationLibrary_yvcfn")
+autoplay = &"IDLE"
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
