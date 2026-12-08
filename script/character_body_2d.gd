@@ -3,8 +3,6 @@ extends CharacterBody2D
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var animplayer: AnimationPlayer = $AnimationPlayer
 
-
-
 const SPEED = 50
 const airspeed = 100
 const jump_velocity = -100
@@ -15,13 +13,8 @@ var jump_charge:float
 var jumpdir:float
 var aircontrol = 300
 
-
-
-
-
 func _physics_process(delta):
-	
-	
+
 	# Add the gravity.
 	if not is_on_floor():
 		velocity.y += 1200 * delta
@@ -71,10 +64,10 @@ func _physics_process(delta):
 	elif velocity.y > 0:
 		anim.play("fall")
 
-
 func take_damage(damage):
 	Global.player_health -= damage
 	print(Global.player_health)
+	anim.play("hit")
+	await anim.animation_finished
 	if Global.player_health < 1:
 		queue_free()
-	
