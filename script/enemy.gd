@@ -3,6 +3,9 @@ extends CharacterBody2D
 @export var health:int
 @export var attack_cycle_duration:float=2
 @export var attack_damage:float = 0.5
+var heal_orb = preload("res://scene/healing_orb.tscn")
+
+
 
 var player
 var player_is_attached:bool = false
@@ -45,15 +48,29 @@ func _physics_process(delta):
 				anim.play("hit")
 				animplayer.stop()
 				animplayer.play("hit")
+				
+				#codes that runs after enemy is dead
 				if health <= 0:
 					#give the player extra momentm after killed
 					player.velocity.y = -500
 					player.velocity.x = Input.get_axis("left","right") *200
 					
+					#delete the enemy
 					player_is_attached = false
 					await anim.animation_finished
 					queue_free()
-
+					
+					#add the heal orb on its position after dying
+					var heal = heal_orb.instantiate()
+					add_sibling(heal)
+					heal.global_position = global_position
+					
+					#add a buffer to the heal so it wont instantly heal and dissapearing after spawning
+					var heal_buffer = Timer.new()
+					heal_buffer.one_shot = true
+					heal_buffer.wait_time = 0.01
+					heal_buffer.start()
+					await heal_buffer.timeout
 
 	#delete enemy when health is 0
 	if health == 0 :

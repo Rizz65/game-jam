@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://cd676yisa855b"]
+
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_7cb0b"]
+[ext_resource type="Script" uid="uid://dh5mqb0ge6611" path="res://script/healing_orb.gd" id="1_a1pik"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qc24j"]
+radius = 78.40918
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xepy2"]
+radius = 429.57886
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8dto7"]
+radius = 90.35486
+
+[node name="healing orb" type="CharacterBody2D" unique_id=224048220]
+scale = Vector2(0.115, 0.115)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_a1pik")
+heal_amount = 10.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1869601386]
+shape = SubResource("CircleShape2D_qc24j")
+
+[node name="following area" type="Area2D" parent="." unique_id=41465418]
+top_level = true
+z_index = 1
+scale = Vector2(1.51, 1.51)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="following area" unique_id=1619178566]
+shape = SubResource("CircleShape2D_xepy2")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=359096155]
+texture = ExtResource("1_7cb0b")
+
+[node name="heal area" type="Area2D" parent="." unique_id=1950007787]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="heal area" unique_id=866547176]
+shape = SubResource("CircleShape2D_8dto7")
+
+[connection signal="body_entered" from="following area" to="." method="_on_following_area_body_entered"]
+[connection signal="body_exited" from="following area" to="." method="_on_following_area_body_exited"]
+[connection signal="body_entered" from="heal area" to="." method="_on_heal_area_body_entered"]
