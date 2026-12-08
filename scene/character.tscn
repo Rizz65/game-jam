@@ -8,7 +8,9 @@
 [ext_resource type="Texture2D" uid="uid://bfqhj0d0oy4dy" path="res://Assets/Player/charge.png" id="4_beyxi"]
 [ext_resource type="Texture2D" uid="uid://dcp7jr87o5y2p" path="res://Assets/Player/fall.png" id="4_mbevu"]
 [ext_resource type="Texture2D" uid="uid://dswe16pv01myg" path="res://Assets/Player/jump.png" id="5_p3t0x"]
+[ext_resource type="Texture2D" uid="uid://c661g1adafpqq" path="res://Assets/Player/hit.png" id="6_beyxi"]
 [ext_resource type="Texture2D" uid="uid://b6y70tgmlpao6" path="res://Assets/Player/walk.png" id="6_mbevu"]
+[ext_resource type="Texture2D" uid="uid://drre1b5eji6rc" path="res://Assets/Player/hit2.png" id="7_x6pvx"]
 [ext_resource type="Texture2D" uid="uid://btulxvq2hggt0" path="res://Assets/Player/release.png" id="9_t17xi"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_txmk2"]
@@ -33,6 +35,17 @@ animations = [{
 }],
 "loop": 1,
 "name": &"fall",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_beyxi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_x6pvx")
+}],
+"loop": 0,
+"name": &"hit",
 "speed": 5.0
 }, {
 "frames": [{
@@ -123,9 +136,9 @@ charge_speed = 0.135
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1755685258]
 sprite_frames = SubResource("SpriteFrames_txmk2")
-animation = &"charge"
+animation = &"hit"
 autoplay = "idle"
-frame = 2
+frame = 1
 frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=573412205]

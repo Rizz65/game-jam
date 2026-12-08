@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://cd676yisa855b"]
 
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="1_7cb0b"]
 [ext_resource type="Script" uid="uid://dh5mqb0ge6611" path="res://script/healing_orb.gd" id="1_a1pik"]
+[ext_resource type="Texture2D" uid="uid://dqe47ptc30t8w" path="res://Assets/Misc/healing.png" id="2_a1pik"]
+[ext_resource type="Texture2D" uid="uid://ciymqmg0bg6cn" path="res://Assets/Misc/healingparticle.png" id="3_ps7pm"]
+[ext_resource type="Texture2D" uid="uid://bp0cceyfwclh2" path="res://Assets/Misc/healingblur.png" id="4_pc1us"]
+[ext_resource type="Texture2D" uid="uid://bqlig3ciug18n" path="res://Assets/Misc/healingtest.png" id="5_cwg1x"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qc24j"]
 radius = 78.40918
@@ -9,8 +12,131 @@ radius = 78.40918
 [sub_resource type="CircleShape2D" id="CircleShape2D_xepy2"]
 radius = 429.57886
 
+[sub_resource type="Curve" id="Curve_ecn3p"]
+_data = [Vector2(0.26595744, 0.3146068), 0.0, 0.0, 0, 0, Vector2(0.5053192, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_cwg1x"]
+offsets = PackedFloat32Array(0, 0.3580247)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_8dto7"]
 radius = 90.35486
+
+[sub_resource type="Animation" id="Animation_pc1us"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Icon:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Icon:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_a1pik")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Icon:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(5, 5)]
+}
+
+[sub_resource type="Animation" id="Animation_cwg1x"]
+resource_name = "collect"
+length = 1.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.06666672, 1.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = false
+tracks/1/path = NodePath("Icon:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Icon:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.03333336),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_cwg1x")]
+}
+
+[sub_resource type="Animation" id="Animation_4k3x7"]
+resource_name = "idle"
+length = 3.0000000000000004
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Icon:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333333, 1.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(5, 5), Vector2(10, 10), Vector2(5, 5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4k3x7"]
+_data = {
+&"RESET": SubResource("Animation_pc1us"),
+&"collect": SubResource("Animation_cwg1x"),
+&"idle": SubResource("Animation_4k3x7")
+}
 
 [node name="healing orb" type="CharacterBody2D" unique_id=224048220]
 scale = Vector2(0.115, 0.115)
@@ -33,7 +159,21 @@ collision_mask = 4
 shape = SubResource("CircleShape2D_xepy2")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=359096155]
-texture = ExtResource("1_7cb0b")
+scale = Vector2(5, 5)
+texture = ExtResource("2_a1pik")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Icon" unique_id=713771241]
+show_behind_parent = true
+amount = 16
+texture = ExtResource("3_ps7pm")
+lifetime = 4.12
+gravity = Vector2(0, 0)
+scale_amount_curve = SubResource("Curve_ecn3p")
+color_ramp = SubResource("Gradient_cwg1x")
+
+[node name="Glow" type="Sprite2D" parent="Icon" unique_id=495902902]
+scale = Vector2(2.6260874, 2.6260874)
+texture = ExtResource("4_pc1us")
 
 [node name="heal area" type="Area2D" parent="." unique_id=1950007787]
 collision_layer = 0
@@ -41,6 +181,10 @@ collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="heal area" unique_id=866547176]
 shape = SubResource("CircleShape2D_8dto7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=77709147]
+libraries/ = SubResource("AnimationLibrary_4k3x7")
+autoplay = &"idle"
 
 [connection signal="body_entered" from="following area" to="." method="_on_following_area_body_entered"]
 [connection signal="body_exited" from="following area" to="." method="_on_following_area_body_exited"]

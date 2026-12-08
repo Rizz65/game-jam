@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dc2dogw8hs2p1"
-path="res://.godot/imported/swing.png-dc111081d94b32b0450d6153161ced0d.ctex"
+uid="uid://bp0cceyfwclh2"
+path="res://.godot/imported/healingblur.png-6136bcb5df611f168cb91ba038b3e3d4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Player/swing.png"
-dest_files=["res://.godot/imported/swing.png-dc111081d94b32b0450d6153161ced0d.ctex"]
+source_file="res://Assets/Misc/healingblur.png"
+dest_files=["res://.godot/imported/healingblur.png-6136bcb5df611f168cb91ba038b3e3d4.ctex"]
 
 [params]
 

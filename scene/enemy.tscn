@@ -1,31 +1,40 @@
 [gd_scene format=3 uid="uid://ddswdkp47pcs2"]
 
 [ext_resource type="Script" uid="uid://br0uddux54k0k" path="res://script/enemy.gd" id="1_f87vc"]
-[ext_resource type="Texture2D" uid="uid://bii0l3u1sx5n4" path="res://Assets/Enemy/orb1.png" id="2_8u16h"]
-[ext_resource type="Texture2D" uid="uid://dcp7jr87o5y2p" path="res://Assets/Player/fall.png" id="2_yvcfn"]
-[ext_resource type="Texture2D" uid="uid://bg3qlmmqh8d13" path="res://Assets/Enemy/orb.png" id="3_b7koy"]
+[ext_resource type="Texture2D" uid="uid://daimcdnkn30n1" path="res://Assets/Enemy/cloudhitsplayer.png" id="2_ulb22"]
+[ext_resource type="Texture2D" uid="uid://7t5s45euftjl" path="res://Assets/Enemy/cloudhit.png" id="3_1e552"]
 [ext_resource type="Texture2D" uid="uid://ecc0wwniq63n" path="res://Assets/Enemy/flash.png" id="4_b7koy"]
+[ext_resource type="Texture2D" uid="uid://d1uei3o7l3thg" path="res://Assets/Enemy/cloudidle1.png" id="4_vgurf"]
+[ext_resource type="Texture2D" uid="uid://d04iinrupmrno" path="res://Assets/Enemy/cloudidle2.png" id="5_kqmod"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xepy2"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_yvcfn")
+"texture": ExtResource("2_ulb22")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"attack",
 "speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_8u16h")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_b7koy")
+"texture": ExtResource("3_1e552")
 }],
 "loop": 0,
 "name": &"hit",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 3.0,
+"texture": ExtResource("4_vgurf")
+}, {
+"duration": 0.5,
+"texture": ExtResource("5_kqmod")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 2.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xepy2"]
@@ -126,7 +135,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xepy2"]
-radius = 36.013885
+radius = 26.303257
 
 [node name="enemy" type="CharacterBody2D" unique_id=386981950]
 collision_layer = 2
@@ -136,7 +145,8 @@ attack_cycle_duration = 3.17
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1267439780]
 sprite_frames = SubResource("SpriteFrames_xepy2")
-animation = &"hit"
+animation = &"attack"
+autoplay = "idle"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1481524456]
 show_behind_parent = true

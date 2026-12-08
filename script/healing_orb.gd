@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@onready var anim: AnimationPlayer = $AnimationPlayer
 @export var heal_amount:float
 
 var player_in_range = false
@@ -34,4 +35,7 @@ func _on_following_area_body_exited(body):
 #check if the orb itself already touching player and then it will give heal
 func _on_heal_area_body_entered(body):
 	Global.player_health += heal_amount
+	player_in_range = false
+	anim.play("collect")
+	await get_tree().create_timer(1.15).timeout
 	queue_free()
