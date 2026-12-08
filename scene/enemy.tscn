@@ -125,6 +125,9 @@ _data = {
 &"hit": SubResource("Animation_yvcfn")
 }
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_xepy2"]
+radius = 36.013885
+
 [node name="enemy" type="CharacterBody2D" unique_id=386981950]
 collision_layer = 2
 collision_mask = 2
@@ -155,5 +158,15 @@ autoplay = &"IDLE"
 
 [node name="attack Timer" type="Timer" parent="." unique_id=609969398]
 
+[node name="chasing area" type="Area2D" parent="." unique_id=1333763704]
+scale = Vector2(2.8551176, 2.964302)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="chasing area" unique_id=1567582140]
+shape = SubResource("CircleShape2D_xepy2")
+
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
 [connection signal="timeout" from="attack Timer" to="." method="_on_attack_timer_timeout"]
+[connection signal="body_entered" from="chasing area" to="." method="_on_chasing_area_body_entered"]
+[connection signal="body_exited" from="chasing area" to="." method="_on_chasing_area_body_exited"]
