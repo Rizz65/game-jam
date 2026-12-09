@@ -34,6 +34,7 @@ func _on_following_area_body_exited(body):
 
 #check if the orb itself already touching player and then it will give heal
 func _on_heal_area_body_entered(body):
+	heal_amount=randf_range(10.0,20.0)
 	Global.player_health += heal_amount
 	player_in_range = false
 	anim.play("collect")

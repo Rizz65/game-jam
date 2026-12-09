@@ -140,7 +140,7 @@ radius = 26.303257
 [node name="enemy" type="CharacterBody2D" unique_id=386981950]
 collision_layer = 0
 script = ExtResource("1_f87vc")
-attack_cycle_duration = 3.17
+attack_cycle_duration = 3.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1267439780]
 sprite_frames = SubResource("SpriteFrames_xepy2")

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://hpg8sq1jctw2"]
+
+[ext_resource type="Script" uid="uid://bv5p3afxi36ue" path="res://script/health_bar.gd" id="1_ypsry"]
+
+[node name="health bar" type="ProgressBar" unique_id=16488358]
+offset_right = 126.329956
+offset_bottom = 13.4
+scale = Vector2(1.79, 1.79)
+pivot_offset = Vector2(-4.94, -7.495)
+pivot_offset_ratio = Vector2(-0.03, 0)
+value = 27.47
+show_percentage = false
+script = ExtResource("1_ypsry")
+metadata/_edit_use_anchors_ = true
