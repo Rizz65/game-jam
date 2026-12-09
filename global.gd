@@ -10,4 +10,3 @@ func _ready():
 func _process(delta):
 	if player_health > 100.0:
 		player_health = 100.0
-	print(player_health)

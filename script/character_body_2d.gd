@@ -66,7 +66,6 @@ func _physics_process(delta):
 
 func take_damage(damage):
 	Global.player_health -= damage
-	print(Global.player_health)
 	anim.play("hit")
 	if Global.player_health < 1:
 		queue_free()
