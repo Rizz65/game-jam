@@ -68,6 +68,5 @@ func take_damage(damage):
 	Global.player_health -= damage
 	print(Global.player_health)
 	anim.play("hit")
-	await anim.animation_finished
 	if Global.player_health < 1:
 		queue_free()

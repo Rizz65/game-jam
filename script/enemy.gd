@@ -6,10 +6,11 @@ extends CharacterBody2D
 var heal_orb = preload("res://scene/healing_orb.tscn")
 
 var player_is_in_range: bool
-var player
+var player 
 var player_is_attached: bool = false
 var cooldown = 0.4
 var cooldown_timer: float = 0.0
+
 
 var is_attacking: bool = false
 var is_hurt: bool = false
@@ -33,7 +34,7 @@ func _physics_process(delta):
 	if cooldown_timer > 0:
 		cooldown_timer -= delta
 
-	if player != null:
+	if player != null :
 		#when the player jump into this enemy it you attach onto the enemy and jumping damaga the enemy
 		if player_is_attached:
 			#move the player character into itself
@@ -122,7 +123,6 @@ func follow_player(d):
 
 func _on_area_2d_body_entered(body):
 	player_is_attached = true
-
 
 func _on_attack_timer_timeout():
 	cycle_attack()
