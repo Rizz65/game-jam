@@ -1,15 +1,14 @@
 [gd_scene format=3 uid="uid://tva5u4x1fq1o"]
 
 [ext_resource type="Script" uid="uid://cupi2vlvmupuo" path="res://enemy_spawner.gd" id="1_1aeu8"]
-[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_8dah6"]
+[ext_resource type="Texture2D" uid="uid://c485xfi1nu2g1" path="res://Assets/Misc/spawner-main.png" id="2_1aeu8"]
 
 [node name="enemy spawner" type="Node2D" unique_id=781427448]
 script = ExtResource("1_1aeu8")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1621119483]
 position = Vector2(-1.9073486e-06, -9.536743e-07)
-scale = Vector2(0.06640624, 0.066406235)
-texture = ExtResource("2_8dah6")
+texture = ExtResource("2_1aeu8")
 
 [node name="respawn timer" type="Timer" parent="." unique_id=2059191493]
 autostart = true
