@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bjdtol6p200bu"]
+
+[ext_resource type="Script" uid="uid://dv5n4moagkx3l" path="res://script/split_attack.gd" id="1_unvso"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_detas"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xepy2"]
+size = Vector2(15.146503, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qc24j"]
+size = Vector2(5.5, 20)
+
+[node name="split attack" type="Node2D" unique_id=576738194]
+scale = Vector2(5.61, 5.61)
+script = ExtResource("1_unvso")
+
+[node name="down" type="CharacterBody2D" parent="." unique_id=639241780]
+collision_mask = 5
+
+[node name="split attack sprite" type="Sprite2D" parent="down" unique_id=1614498889]
+position = Vector2(0.13737345, -0.7508528)
+scale = Vector2(0.03339646, 0.12889293)
+texture = ExtResource("2_detas")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="down" unique_id=1470510423]
+position = Vector2(-3.5527137e-15, 0)
+scale = Vector2(0.19430669, 0.74992245)
+shape = SubResource("RectangleShape2D_xepy2")
+
+[node name="attack area" type="Area2D" parent="down" unique_id=1203223146]
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="down/attack area" unique_id=2010105628]
+position = Vector2(0.25, -1)
+shape = SubResource("RectangleShape2D_qc24j")
+
+[node name="left" type="CharacterBody2D" parent="." unique_id=223118589]
+rotation = 1.5707964
+collision_layer = 0
+collision_mask = 0
+
+[node name="split attack sprite" type="Sprite2D" parent="left" unique_id=1969040177]
+position = Vector2(0.13737345, -0.7508528)
+scale = Vector2(0.03339646, 0.12889293)
+texture = ExtResource("2_detas")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="left" unique_id=2072100985]
+position = Vector2(-3.5527137e-15, 0)
+scale = Vector2(0.19430669, 0.74992245)
+shape = SubResource("RectangleShape2D_xepy2")
+
+[node name="attack area" type="Area2D" parent="left" unique_id=1111183543]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="left/attack area" unique_id=726071559]
+position = Vector2(0.25, -1)
+shape = SubResource("RectangleShape2D_qc24j")
+
+[node name="right" type="CharacterBody2D" parent="." unique_id=11678216]
+rotation = -1.5707964
+collision_layer = 0
+collision_mask = 0
+
+[node name="split attack sprite" type="Sprite2D" parent="right" unique_id=1120593318]
+position = Vector2(0.13737345, -0.7508528)
+scale = Vector2(0.03339646, 0.12889293)
+texture = ExtResource("2_detas")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="right" unique_id=990639267]
+position = Vector2(-3.5527137e-15, 0)
+scale = Vector2(0.19430669, 0.74992245)
+shape = SubResource("RectangleShape2D_xepy2")
+
+[node name="attack area" type="Area2D" parent="right" unique_id=1718514215]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="right/attack area" unique_id=1085326931]
+position = Vector2(0.25, -1)
+shape = SubResource("RectangleShape2D_qc24j")
+
+[node name="Timer" type="Timer" parent="." unique_id=1309988798]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="body_entered" from="down/attack area" to="." method="_on_attack_down_hit"]
+[connection signal="body_entered" from="left/attack area" to="." method="_on_attack_left_hit"]
+[connection signal="body_entered" from="right/attack area" to="." method="_on_attack_right_hit"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

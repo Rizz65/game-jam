@@ -51,7 +51,6 @@ func _physics_process(delta):
 	elif not is_on_floor():
 		if direction:
 			velocity.x = move_toward(velocity.x, direction * airspeed, aircontrol * delta)
-
 	move_and_slide()
 
 	if direction == 1.0:

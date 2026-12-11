@@ -1,0 +1,83 @@
+extends CharacterBody2D
+
+var split_attack = preload("res://scene/attacks/split_attack.tscn")
+
+
+
+@onready var player = $"../non boos nodes/Player"
+@onready var anim = $AnimatedSprite2D
+var player_is_attacking
+var is_blocking_attack : bool = false
+var damage_mult : float
+
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready():
+	pass
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta):
+	
+	
+	if Input.is_action_pressed("jump") :
+		get_player_charge()
+	
+	#for testing,delete later
+	if Input.is_action_just_pressed("ui_left"):
+		add_child(split_attack.instantiate())
+	
+	#played when the boss is blocking attack
+	if is_blocking_attack == true:
+		anim.play("blocking")
+	else:
+		anim.play("default")
+	
+	
+	
+	#to check if the player is attacking when the boss is blocking
+	if player_is_attacking == true:
+		#if the boss is blocking the player will get damaged when trying to attack it
+		if not is_blocking_attack:
+			damaged()
+		else :
+			damage_player(10)
+			
+	
+	print(damage_mult)
+	
+
+
+
+
+#damages go here
+#damage the player
+func damage_player(dmg:float):
+	player.take_damage(dmg)
+	player_is_attacking = false
+
+
+func get_player_charge():
+	if not player  == null and player.is_on_floor:
+		damage_mult = player.jump_charge
+
+#played when the boss is damaged
+func damaged():
+	#more charge,more damage
+	Global.boss_health -= 0.3 * damage_mult
+	player_is_attacking = false
+
+func block_attack():
+	is_blocking_attack = not is_blocking_attack
+
+
+#signals go under here
+
+func _on_attack_area_body_entered(body):
+	player_is_attacking = true
+	print(player_is_attacking)
+
+
+func _on_block_timer_timeout():
+	is_blocking_attack = not is_blocking_attack 

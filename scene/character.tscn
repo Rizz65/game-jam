@@ -146,7 +146,7 @@ position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_7v2w7")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=911941113]
-position = Vector2(-2.842171e-14, 0)
+position = Vector2(0, -20.000004)
 scale = Vector2(1.0595703, 1.1055009)
 zoom = Vector2(3, 3)
 process_callback = 0

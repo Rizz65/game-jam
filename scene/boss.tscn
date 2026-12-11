@@ -1,0 +1,99 @@
+[gd_scene format=4 uid="uid://cjl6c0onalw8d"]
+
+[ext_resource type="PackedScene" uid="uid://hpg8sq1jctw2" path="res://scene/health_bar.tscn" id="1_285t0"]
+[ext_resource type="Script" uid="uid://cfne5o8su2to6" path="res://script/boss.gd" id="1_nuwfj"]
+[ext_resource type="PackedScene" uid="uid://beos3sd3pscax" path="res://scene/tiles.tscn" id="2_fl70q"]
+[ext_resource type="Texture2D" uid="uid://4q335xxs2p" path="res://icon.svg" id="2_ot3je"]
+[ext_resource type="PackedScene" uid="uid://c7cgccsv1j031" path="res://scene/character.tscn" id="3_nuwfj"]
+[ext_resource type="Script" uid="uid://bd3g70t3xd37j" path="res://script/boss_health_bar.gd" id="4_ot3je"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xepy2"]
+size = Vector2(101, 95)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ot3je"]
+atlas = ExtResource("2_ot3je")
+region = Rect2(32, 64, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xepy2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ot3je")
+}],
+"loop": 1,
+"name": &"blocking",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ot3je")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xepy2"]
+
+[node name="boss scene" type="Node2D" unique_id=664062139]
+
+[node name="boss" type="CharacterBody2D" parent="." unique_id=331496333]
+position = Vector2(473, 450)
+scale = Vector2(0.275, 0.275)
+collision_mask = 4
+script = ExtResource("1_nuwfj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boss" unique_id=229300353]
+position = Vector2(0, -1)
+rotation = 3.1415927
+scale = Vector2(1.2355131, 1.2355131)
+shape = SubResource("RectangleShape2D_xepy2")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="boss" unique_id=1837305233]
+sprite_frames = SubResource("SpriteFrames_xepy2")
+animation = &"blocking"
+
+[node name="area to attack" type="Area2D" parent="boss" unique_id=23584230]
+scale = Vector2(0.823531, 0.823531)
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="boss/area to attack" unique_id=1386615192]
+scale = Vector2(11.4428835, 11.4428835)
+shape = SubResource("CircleShape2D_xepy2")
+
+[node name="block timer" type="Timer" parent="boss" unique_id=1262228873]
+wait_time = 5.0
+autostart = true
+
+[node name="non boos nodes" type="Node2D" parent="." unique_id=2043457779]
+
+[node name="Player" parent="non boos nodes" unique_id=538473223 instance=ExtResource("3_nuwfj")]
+position = Vector2(476, 522)
+collision_mask = 5
+
+[node name="CanvasLayer" type="CanvasLayer" parent="non boos nodes" unique_id=268662850]
+
+[node name="player health bar" parent="non boos nodes/CanvasLayer" unique_id=16488358 instance=ExtResource("1_285t0")]
+offset_left = 22.0
+offset_top = 18.0
+offset_right = 202.745
+offset_bottom = 36.22
+theme_override_colors/font_color = Color(0.9490196, 0, 0.9490196, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+
+[node name="boss health bar" type="ProgressBar" parent="non boos nodes/CanvasLayer" unique_id=1832429066]
+offset_left = 667.0
+offset_top = 29.0
+offset_right = 1118.615
+offset_bottom = 84.81
+show_percentage = false
+script = ExtResource("4_ot3je")
+
+[node name="Tiles" parent="non boos nodes" unique_id=1840580318 instance=ExtResource("2_fl70q")]
+tile_map_data = PackedByteArray("AAAoAEcAAAABAAAAAAApAEcAAAABAAAAAAAqAEcAAAABAAAAAAArAEcAAAABAAAAAAAsAEcAAAABAAAAAAAtAEcAAAABAAAAAAAuAEcAAAABAAAAAAAvAEcAAAABAAAAAAAwAEcAAAABAAAAAAAxAEcAAAABAAAAAAAyAEcAAAABAAAAAAAzAEcAAAABAAAAAAA0AEcAAAABAAAAAAA1AEcAAAABAAAAAAA2AEcAAAABAAAAAAA3AEcAAAABAAAAAAA4AEcAAAABAAAAAAA5AEcAAAABAAAAAAA6AEcAAAABAAAAAAA7AEcAAAABAAAAAAA8AEcAAAABAAAAAAA9AEcAAAABAAAAAAA+AEcAAAABAAAAAAA/AEcAAAABAAAAAABAAEcAAAABAAAAAABBAEcAAAABAAAAAABCAEcAAAABAAAAAABDAEcAAAABAAAAAABEAEcAAAABAAAAAABFAEcAAAABAAAAAABGAEcAAAABAAAAAABHAEcAAAABAAAAAABIAEcAAAABAAAAAABJAEcAAAABAAAAAABKAEcAAAABAAAAAABLAEcAAAABAAAAAABMAEcAAAABAAAAAABNAEcAAAABAAAAAABOAEcAAAABAAAAAABPAEcAAAABAAAAAABQAEcAAAABAAAAAABRAEcAAAABAAAAAABSAEcAAAABAAAAAAA=")
+
+[node name="attacks" type="Node2D" parent="." unique_id=132067062]
+
+[connection signal="body_entered" from="boss/area to attack" to="boss" method="_on_attack_area_body_entered"]
+[connection signal="timeout" from="boss/block timer" to="boss" method="_on_block_timer_timeout"]
