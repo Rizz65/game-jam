@@ -25,13 +25,13 @@ func _process(delta):
 		get_player_charge()
 	
 	#for testing,delete later
-	if Input.is_action_just_pressed("ui_left"):
+	#if Input.is_action_just_pressed("ui_left"):
 		#the comment under here spawn the spliting
 		#add_child(split_attack.instantiate())
 		#add the targetting
-		var attack = target_attack.instantiate()
-		add_child(attack)
-		attack.get_player($"../non boos nodes/Player")
+		#var attack = target_attack.instantiate()
+		#add_child(attack)
+		#attack.get_player($"../non boos nodes/Player")
 	
 	#played when the boss is blocking attack
 	if is_blocking_attack == true:
@@ -53,7 +53,26 @@ func _process(delta):
 	print(damage_mult)
 	
 
+#attacks funcs
+func cycle_attacks():
+	var attack_type = randi_range(0,1)
+	
+	match attack_type:
+		0:
+			split()
+		1:
+			target()
 
+
+
+func split():
+	add_child(split_attack.instantiate())
+
+
+func target():
+	var attack = target_attack.instantiate()
+	add_child(attack)
+	attack.get_player($"../non boos nodes/Player")
 
 
 #damages go here
@@ -70,7 +89,7 @@ func get_player_charge():
 #played when the boss is damaged
 func damaged():
 	#more charge,more damage
-	Global.boss_health -= 0.3 * damage_mult
+	Global.boss_health -= 1.2 * damage_mult
 	player_is_attacking = false
 
 func block_attack():
@@ -86,3 +105,7 @@ func _on_attack_area_body_entered(body):
 
 func _on_block_timer_timeout():
 	is_blocking_attack = not is_blocking_attack 
+
+
+func _on_attack_cycle_timeout():
+	cycle_attacks()

@@ -3,7 +3,7 @@ extends Node2D
 var is_split : bool = false
 var down_Speed = 130
 var horizontal_speed = 130
-var damage = 30
+@export var damage = 30
 
 
 # Called when the node enters the scene tree for the first time.

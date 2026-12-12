@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @export var health: int
 @export var attack_cycle_duration: float = 2
-@export var attack_damage: float = 0.5
+@export var attack_damage: float = 0.35
 var heal_orb = preload("res://scene/healing_orb.tscn")
 
 var player_is_in_range: bool

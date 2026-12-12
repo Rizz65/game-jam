@@ -4,7 +4,7 @@ var player
 var is_attacking : bool = false
 var player_in_range : bool = false
 var follow_duration = 0.15
-var damage = 35
+@export var damage = 35
 
 
 # Called when the node enters the scene tree for the first time.
