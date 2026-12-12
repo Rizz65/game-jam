@@ -6,6 +6,7 @@ var target_attack = preload("res://scene/attacks/target_attack.tscn")
 @export_file("*.tcsn") var main_scene : String = "res://scene/world.scn"
 @onready var player = $"../non boos nodes/Player"
 @onready var anim = $AnimatedSprite2D
+@onready var animplayer: AnimationPlayer = $"../AnimationPlayer"
 var player_is_attacking
 var is_blocking_attack : bool = false
 var damage_mult : float
@@ -36,8 +37,10 @@ func _process(delta):
 	#played when the boss is blocking attack
 	if is_blocking_attack == true:
 		anim.play("blocking")
+		animplayer.play("shield")
 	else:
 		anim.play("default")
+		animplayer.play("lower")
 	
 	
 	
