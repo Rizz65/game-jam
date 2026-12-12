@@ -83,6 +83,12 @@ func target():
 
 #damages go here
 #damage the player
+
+#run when the boss died
+func die():
+	if Global.boss_health < 1 :
+		$".".queue_free()
+
 func damage_player(dmg:float):
 	player.take_damage(dmg)
 	player_is_attacking = false

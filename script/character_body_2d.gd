@@ -69,5 +69,7 @@ func _physics_process(delta):
 func take_damage(damage):
 	Global.player_health -= damage
 	anim.play("hit")
+	#run when the player died
 	if Global.player_health < 1:
+		Global.boss_health = 100 
 		queue_free()

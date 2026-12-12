@@ -218,9 +218,9 @@ collision_mask = 4
 script = ExtResource("1_nuwfj")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="boss" unique_id=229300353]
-position = Vector2(0, -1)
+position = Vector2(-1.3429275e-13, -18.181839)
 rotation = 3.1415927
-scale = Vector2(1.2355131, 1.2355131)
+scale = Vector2(1.970064, 1.3230461)
 shape = SubResource("RectangleShape2D_xepy2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="boss" unique_id=1837305233]
