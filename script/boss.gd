@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 var split_attack = preload("res://scene/attacks/split_attack.tscn")
-
+var target_attack = preload("res://scene/attacks/target_attack.tscn")
 
 
 @onready var player = $"../non boos nodes/Player"
@@ -26,7 +26,12 @@ func _process(delta):
 	
 	#for testing,delete later
 	if Input.is_action_just_pressed("ui_left"):
-		add_child(split_attack.instantiate())
+		#the comment under here spawn the spliting
+		#add_child(split_attack.instantiate())
+		#add the targetting
+		var attack = target_attack.instantiate()
+		add_child(attack)
+		attack.get_player($"../non boos nodes/Player")
 	
 	#played when the boss is blocking attack
 	if is_blocking_attack == true:
