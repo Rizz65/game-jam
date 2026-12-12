@@ -16,6 +16,5 @@ func _ready():
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta):
-	print(use_boss_respawn)
 	if player_health > 100.0:
 		player_health = 100.0
