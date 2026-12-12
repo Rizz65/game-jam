@@ -3,7 +3,7 @@ extends CharacterBody2D
 var split_attack = preload("res://scene/attacks/split_attack.tscn")
 var target_attack = preload("res://scene/attacks/target_attack.tscn")
 
-
+@export_file("*.tcsn") var main_scene : String = "res://scene/world.scn"
 @onready var player = $"../non boos nodes/Player"
 @onready var anim = $AnimatedSprite2D
 var player_is_attacking
@@ -14,7 +14,7 @@ var damage_mult : float
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	pass
+	Global.use_boss_respawn = true
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -46,11 +46,14 @@ func _process(delta):
 		#if the boss is blocking the player will get damaged when trying to attack it
 		if not is_blocking_attack:
 			damaged()
-		else :
-			damage_player(10)
-			
+		else:
+			damage_player(30)
 	
-	print(damage_mult)
+	if Global.player_health <1 :
+		get_tree().call_deferred("change_scene_to_file",main_scene)
+	
+	
+	
 	
 
 #attacks funcs
@@ -100,7 +103,6 @@ func block_attack():
 
 func _on_attack_area_body_entered(body):
 	player_is_attacking = true
-	print(player_is_attacking)
 
 
 func _on_block_timer_timeout():

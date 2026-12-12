@@ -13,6 +13,9 @@ var jump_charge:float
 var jumpdir:float
 var aircontrol = 300
 
+func _ready():
+	pass
+
 func _physics_process(delta):
 
 	# Add the gravity.

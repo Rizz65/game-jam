@@ -33,4 +33,4 @@ func spawn():
 func _on_respawn_timer_timeout():
 	#spawn enemy
 	spawn()
-	print("spawn")
+	
