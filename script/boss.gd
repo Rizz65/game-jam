@@ -121,3 +121,7 @@ func _on_block_timer_timeout():
 
 func _on_attack_cycle_timeout():
 	cycle_attacks()
+
+
+func _on_kill_area_body_entered(body):
+	Global.player_health = 0
