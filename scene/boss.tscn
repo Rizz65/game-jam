@@ -228,6 +228,8 @@ _data = {
 &"shield": SubResource("Animation_b5yaj")
 }
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_xepy2"]
+
 [node name="boss scene" type="Node2D" unique_id=664062139]
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1683322555]
@@ -356,6 +358,15 @@ offset_bottom = 84.81
 show_percentage = false
 script = ExtResource("4_ot3je")
 
+[node name="kill area" type="Area2D" parent="non boos nodes" unique_id=572294557]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="non boos nodes/kill area" unique_id=1505573069]
+position = Vector2(457, 861)
+shape = SubResource("WorldBoundaryShape2D_xepy2")
+
 [connection signal="body_entered" from="boss/area to attack" to="boss" method="_on_attack_area_body_entered"]
 [connection signal="timeout" from="boss/block timer" to="boss" method="_on_block_timer_timeout"]
 [connection signal="timeout" from="boss/attack cycle" to="boss" method="_on_attack_cycle_timeout"]
+[connection signal="body_entered" from="non boos nodes/kill area" to="boss" method="_on_kill_area_body_entered"]
