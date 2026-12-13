@@ -3,10 +3,10 @@ extends CharacterBody2D
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var animplayer: AnimationPlayer = $AnimationPlayer
 
-const SPEED = 50
-const airspeed = 100
+const SPEED = 75
+const airspeed = 115
 const jump_velocity = -100
-const mincharge = 7
+const mincharge = 8
 
 @export var charge_speed:float
 var jump_charge:float
