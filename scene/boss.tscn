@@ -281,7 +281,7 @@ collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="boss/area to attack" unique_id=1386615192]
 position = Vector2(0, 4.415576)
-scale = Vector2(11.4428835, 11.4428835)
+scale = Vector2(10.386546, 11.4428835)
 shape = SubResource("CircleShape2D_xepy2")
 
 [node name="block timer" type="Timer" parent="boss" unique_id=1262228873]
