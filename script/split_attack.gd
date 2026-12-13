@@ -4,7 +4,7 @@ var is_split : bool = false
 var down_Speed = 130
 var horizontal_speed = 130
 @export var damage = 30
-
+var spawn_pos
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -40,7 +40,8 @@ func _process(delta):
 
 
 
-
+func get_spawn_pos(pos):
+	spawn_pos = pos
 
 
 func _on_attack_down_hit(body):

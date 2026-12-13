@@ -74,7 +74,18 @@ func die():
 		queue_free()
 
 func split():
-	add_child(split_attack.instantiate())
+	
+	var attack = split_attack.instantiate()
+	attack.global_position = global_position
+	add_child(attack)
+	
+	$RemoteTransform2D.remote_path = ^""
+	
+	
+	attack.top_level = true
+	$RemoteTransform2D.update_position = false
+	$RemoteTransform2D.update_scale = false
+	$RemoteTransform2D.remote_path = $RemoteTransform2D.get_path_to(attack)
 
 
 func target():
@@ -125,3 +136,4 @@ func _on_attack_cycle_timeout():
 
 func _on_kill_area_body_entered(body):
 	Global.player_health = 0
+	Global.boss_health = 100

@@ -10,7 +10,7 @@ size = Vector2(15.146503, 20)
 size = Vector2(5.5, 20)
 
 [node name="split attack" type="Node2D" unique_id=576738194]
-scale = Vector2(5.61, 5.61)
+scale = Vector2(1.35, 1.35)
 script = ExtResource("1_unvso")
 
 [node name="down" type="CharacterBody2D" parent="." unique_id=639241780]
