@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://n82hlcm70thl" path="res://Assets/Enemy/redarrow.png" id="5_27m4v"]
 [ext_resource type="PackedScene" uid="uid://tva5u4x1fq1o" path="res://scene/enemy_spawner.tscn" id="7_tcgrh"]
 [ext_resource type="Texture2D" uid="uid://6wgbxwgj44il" path="res://Assets/Misc/rain.png" id="11_b5yaj"]
+[ext_resource type="AudioStream" uid="uid://c2rgdsm5xu0qm" path="res://Assets/sounds/25_Wind_01.wav" id="12_ar14e"]
+[ext_resource type="AudioStream" uid="uid://ckjmctq3be6c8" path="res://Assets/sounds/rain_thunder_loop.wav" id="13_8yuaj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xepy2"]
 size = Vector2(101, 105.21802)
@@ -384,6 +386,13 @@ angular_velocity_max = 2.0
 scale_amount_min = 0.0
 scale_amount_max = 2.0
 color_ramp = SubResource("Gradient_ecn3p")
+
+[node name="thunder attack" type="AudioStreamPlayer2D" parent="." unique_id=1583364523]
+stream = ExtResource("12_ar14e")
+
+[node name="rain sound" type="AudioStreamPlayer2D" parent="." unique_id=1612376485]
+stream = ExtResource("13_8yuaj")
+autoplay = true
 
 [connection signal="body_entered" from="boss/area to attack" to="boss" method="_on_attack_area_body_entered"]
 [connection signal="timeout" from="boss/block timer" to="boss" method="_on_block_timer_timeout"]

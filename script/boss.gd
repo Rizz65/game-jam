@@ -74,7 +74,7 @@ func die():
 		queue_free()
 
 func split():
-	
+	$"../thunder attack".play()
 	var attack = split_attack.instantiate()
 	attack.global_position = global_position
 	add_child(attack)
@@ -97,6 +97,8 @@ func target():
 	$RemoteTransform2D.update_scale = true
 	$RemoteTransform2D.remote_path = $RemoteTransform2D.get_path_to(attack)
 	attack.get_player($"../non boos nodes/Player")
+	await get_tree().create_timer(1.40).timeout
+	$"../thunder attack".play()
 
 
 #damages go here
