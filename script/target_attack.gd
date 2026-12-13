@@ -19,7 +19,8 @@ func _process(delta):
 	if not player == null and not is_attacking:
 		global_position.x = player.global_position.x
 		global_position.y = player.global_position.y - 110
-	
+	else:
+		global_position = global_position
 
 func damage_player():
 	is_attacking = true

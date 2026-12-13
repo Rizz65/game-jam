@@ -6,7 +6,7 @@ var target_attack = preload("res://scene/attacks/target_attack.tscn")
 @export_file("*.tcsn") var main_scene : String = "res://scene/world.scn"
 @onready var player = $"../non boos nodes/Player"
 @onready var anim = $AnimatedSprite2D
-@onready var animplayer: AnimationPlayer = $"../AnimationPlayer"
+@onready var animplayer: AnimationPlayer = $"../non boos nodes/AnimationPlayer"
 var player_is_attacking
 var is_blocking_attack : bool = false
 var damage_mult : float
@@ -55,7 +55,7 @@ func _process(delta):
 	if Global.player_health <1 :
 		get_tree().call_deferred("change_scene_to_file",main_scene)
 	
-	
+	die()
 	
 	
 
@@ -69,7 +69,9 @@ func cycle_attacks():
 		1:
 			target()
 
-
+func die():
+	if Global.boss_health < 1:
+		queue_free()
 
 func split():
 	add_child(split_attack.instantiate())
@@ -77,7 +79,12 @@ func split():
 
 func target():
 	var attack = target_attack.instantiate()
+	$RemoteTransform2D.remote_path = ^""
 	add_child(attack)
+	attack.top_level = true
+	$RemoteTransform2D.update_position = false
+	$RemoteTransform2D.update_scale = true
+	$RemoteTransform2D.remote_path = $RemoteTransform2D.get_path_to(attack)
 	attack.get_player($"../non boos nodes/Player")
 
 
